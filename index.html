@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一眼识骗 · 帮爸妈看一眼</title>
+<meta name="description" content="把可疑短信粘进来，一键红黄绿结论。全程本地检测，内容零上传。">
+<link rel="stylesheet" href="part-b/theme.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 13v18c0 15 10 25 24 29 14-4 24-14 24-29V13Z' fill='%2314614A'/%3E%3Cpath d='M22 32l7 7 14-15' stroke='%23FBF4E6' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" id="brandHome" aria-label="回到首页">
+      <svg class="brand-shield" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 4 8 13v18c0 15 10 25 24 29 14-4 24-14 24-29V13Z" fill="currentColor" opacity="0.16"/>
+        <path d="M32 4 8 13v18c0 15 10 25 24 29 14-4 24-14 24-29V13Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M22 32l7 7 14-15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text">
+        <strong>一眼识骗</strong>
+        <small>帮爸妈看一眼</small>
+      </span>
+    </a>
+    <div class="topbar-tools">
+      <button type="button" class="tool-btn" id="fontToggle" aria-pressed="false">
+        <span class="tool-ico" aria-hidden="true">字</span><span id="fontToggleLabel">特大字</span>
+      </button>
+      <button type="button" class="tool-btn is-on" id="soundToggle" aria-pressed="true">
+        <svg class="tool-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path id="soundWaves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="soundToggleLabel">朗读：开</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 首页：单一任务屏 ============ -->
+  <section class="screen" id="homeScreen">
+    <div class="hero rise">
+      <p class="privacy-pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        全程在本机检测 · 消息内容绝不上传
+      </p>
+      <h1>收到可疑短信？<br>粘进来，帮您看一眼。</h1>
+      <p class="hero-sub">红黄绿大字结论，骗术话术标红，逐条大白话讲明白。</p>
+    </div>
+
+    <div class="paste-card rise d1">
+      <label class="paste-label" for="msgInput">把短信 / 微信文字粘贴到这里</label>
+      <textarea id="msgInput" rows="6" placeholder="例如：恭喜您获得一等奖，点击链接领取……" spellcheck="false"></textarea>
+      <div class="paste-tools">
+        <button type="button" class="mini-btn" id="pasteBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 11h6M9 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          一键粘贴
+        </button>
+        <button type="button" class="mini-btn ghost" id="clearBtn">清空</button>
+        <span class="char-count" id="charCount" aria-live="polite"></span>
+      </div>
+      <p class="input-warn" id="inputWarn" hidden>先把短信内容粘贴到上面的框里，再点大按钮。</p>
+      <button type="button" class="big-check" id="checkBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        帮我看一眼
+      </button>
+    </div>
+
+    <div class="samples rise d2">
+      <p class="samples-title">没有现成的？点一条示例试试 <span>（10 秒内出结果）</span></p>
+      <div class="sample-row" id="sampleRow"></div>
+    </div>
+
+    <!-- 情景卡 -->
+    <section class="block rise d3" id="scenesBlock">
+      <h2 class="block-title"><span class="title-bar"></span>五种最常见的骗局，先认个脸</h2>
+      <div class="scene-list" id="sceneList"></div>
+    </section>
+
+    <!-- 历史记录 -->
+    <section class="block" id="historyBlock" hidden>
+      <div class="block-head">
+        <h2 class="block-title"><span class="title-bar amber"></span>最近查过的消息</h2>
+        <button type="button" class="mini-btn ghost" id="historyClear">清空记录</button>
+      </div>
+      <p class="history-note">记录只存在这台手机里，随时可清空。</p>
+      <ul class="history-list" id="historyList"></ul>
+    </section>
+  </section>
+
+  <!-- ============ 结果页 ============ -->
+  <section class="screen" id="resultScreen" hidden>
+    <div class="verdict-banner" id="verdictBanner" role="status">
+      <div class="verdict-ico" id="verdictIco" aria-hidden="true"></div>
+      <div class="verdict-main">
+        <p class="verdict-word" id="verdictWord"></p>
+        <p class="verdict-tag" id="verdictTag"></p>
+      </div>
+    </div>
+    <p class="verdict-line" id="verdictLine"></p>
+    <p class="verdict-meta" id="verdictMeta"></p>
+
+    <div class="result-card">
+      <h2 class="card-title">原文（可疑话术已标红）</h2>
+      <p class="marked-text" id="markedText"></p>
+    </div>
+
+    <div class="result-card" id="explainCard">
+      <h2 class="card-title">为什么说它可疑？大白话逐条讲</h2>
+      <ol class="explain-list" id="explainList"></ol>
+    </div>
+
+    <div class="advice-card" id="adviceCard">
+      <h2 class="card-title">现在该怎么做</h2>
+      <ul class="advice-list" id="adviceList"></ul>
+    </div>
+
+    <div class="action-grid">
+      <button type="button" class="action-btn speak" id="speakBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="speakBtnLabel">朗读结果</span>
+      </button>
+      <button type="button" class="action-btn call" id="callBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        拨给子女问问
+      </button>
+      <button type="button" class="action-btn share" id="shareBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M3 17l5-4 4 3 5-5 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        生成「给子女看看」卡片
+      </button>
+      <button type="button" class="action-btn again" id="againBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        再查一条
+      </button>
+    </div>
+
+    <div class="call-setup" id="callSetup" hidden>
+      <label for="childPhone">子女的手机号（只存在这台手机里）</label>
+      <div class="call-setup-row">
+        <input type="tel" id="childPhone" inputmode="tel" maxlength="20" placeholder="例如 138 0000 0000">
+        <button type="button" class="mini-btn solid" id="savePhone">保存并拨打</button>
+      </div>
+      <p class="call-tip" id="callTip"></p>
+    </div>
+  </section>
+</main>
+
+<!-- 检测过场 -->
+<div class="scan-overlay" id="scanOverlay" hidden aria-live="polite">
+  <div class="scan-box">
+    <svg class="scan-shield" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 4 8 13v18c0 15 10 25 24 29 14-4 24-14 24-29V13Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M22 32l7 7 14-15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p>正在逐句检查骗术话术…</p>
+  </div>
+</div>
+
+<!-- 分享卡弹窗 -->
+<div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-label="给子女看看卡片">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>给子女看看 · 分享卡</h2>
+      <button type="button" class="modal-close" id="shareClose" aria-label="关闭">×</button>
+    </div>
+    <p class="modal-tip">长按图片发给子女，或点下面按钮保存到手机。</p>
+    <div class="share-preview"><img id="shareImg" alt="检测结果分享卡片"></div>
+    <div class="modal-actions">
+      <a class="action-btn share download" id="shareDownload" download="一眼识骗-给子女看看.png">保存图片</a>
+      <button type="button" class="action-btn again" id="shareDone">关 闭</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p class="footer-privacy">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    隐私承诺：检测全部在这台设备本地完成，消息内容零上传，断网也能用。
+  </p>
+  <p class="footer-meta"><span id="ruleCountText"></span> · 结果仅供参考，遇到诈骗请拨打 <a href="tel:96110">96110</a> 或 <a href="tel:110">110</a></p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="part-a/engine.js"></script>
+<script src="part-a/app.js"></script>
+</body>
+</html>

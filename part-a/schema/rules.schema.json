@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "一眼识骗规则库 rules.json",
+  "description": "B 部分（产品与内容）维护。A 部分提供本 schema 并负责校验与构建。",
+  "type": "object",
+  "required": ["categories", "rules"],
+  "properties": {
+    "categories": {
+      "type": "object",
+      "description": "骗局分类。key 为规则 c 字段取值；六大类 + common 通用特征。",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "badge", "color"],
+        "properties": {
+          "name": { "type": "string", "description": "分类全称，用于结果页徽标" },
+          "badge": { "type": "string", "maxLength": 2, "description": "情景卡单字徽标" },
+          "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "分类主色" }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 60,
+      "items": {
+        "type": "object",
+        "required": ["id", "c", "w", "n", "e"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z]\\d{2}$", "description": "唯一编号，如 I01" },
+          "c": { "type": "string", "description": "所属分类 key" },
+          "w": { "type": "integer", "enum": [1, 2, 3], "description": "1 弱信号 / 2 中等 / 3 强诈骗信号" },
+          "n": { "type": "string", "description": "话术名称（短）" },
+          "k": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "关键词，命中任意一个即触发" },
+          "pattern": { "type": "string", "description": "正则（与 k 二选一或并存），JSON 中写字符串" },
+          "flags": { "type": "string", "pattern": "^[gimsuy]*$", "description": "正则 flags，默认空" },
+          "e": { "type": "string", "description": "大白话解释，给 60+ 老人看懂" }
+        },
+        "anyOf": [{ "required": ["k"] }, { "required": ["pattern"] }]
+      }
+    }
+  }
+}
