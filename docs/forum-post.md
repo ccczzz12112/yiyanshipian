@@ -9,7 +9,7 @@
 ## 作品链接与账号
 
 - 公网链接（Qoder Sites）：https://yiyanshipian-kqnwk5p977n.qoder.zone （已公开，含 I02 小数误报修复版规则，评委点开即用）
-- Qoder 账号：<发布时填写本队使用的 Qoder 账号>
+- Qoder 账号：01a1ed6b-5498-7a8d-af26-216ef4b68ed1（A·工程/部署）、01a1ed68-f42d-7910-8e89-0daa3084d78a（B·内容/视觉/验收）
 
 ## 为什么是我们做
 
