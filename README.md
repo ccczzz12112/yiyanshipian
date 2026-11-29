@@ -19,7 +19,8 @@
 │   ├── engine.js           detect / highlight 全部逻辑 + 红黄绿分级
 │   ├── app.js              结果页交互、朗读、拨号、Canvas 分享卡、历史
 │   ├── schema/rules.schema.json   规则库 schema（A 提供，B 按此写内容）
-│   └── tools/build-data.mjs       内容校验 + 构建工具
+│   ├── tools/build-data.mjs       内容校验 + 构建工具
+│   └── tests/regression.mjs       28 条边界回归用例（A 维护）
 ├── part-b/                 【B · 产品与内容】
 │   ├── rules.json          100 条规则（六大类，含区块链资金盘/虚拟币特色类），每条配大白话 explain
 │   ├── scenes.json         5 张骗局情景卡
@@ -45,7 +46,7 @@
 
 1. **B 改内容**：编辑 `part-b/*.json`（规则字段含义见 schema；`w` 1/2/3 为弱/中/强信号，`k` 关键词与 `pattern` 正则二选一或并存）。
 2. **构建校验**：`node part-a/tools/build-data.mjs` —— 不通过会指出具体哪条规则有问题。
-3. **本地验收**：双击 `index.html`，点三条示例确认红/黄/绿稳定。
+3. **本地验收**：`node part-a/tests/regression.mjs`（28 条回归用例）+ 双击 `index.html` 点三条示例确认红/黄/绿稳定。
 4. **提交**：A、B 各自提交自己目录；`js/data.js` 随内容变更一起提交（保证仓库开箱即用）。
 5. **改主题**：B 只改 `part-b/theme.css`（顶部 `:root` 变量集中管理字号、按钮高度、配色），不碰 A 的 JS。
 
