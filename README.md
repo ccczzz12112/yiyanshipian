@@ -4,6 +4,8 @@
 > 面向 60+ 老人：看不清、不敢问；子女不在身边，远程帮爸妈把关。
 > **全程本地检测，消息内容零上传，断网也能用。**
 
+**在线演示（评委点开即用）**：<https://yiyanshipian-kqnwk5p977n.qoder.zone>
+
 ## 快速开始
 
 - 直接双击 `index.html` 即可使用（纯静态、零依赖、零网络请求）。
@@ -20,6 +22,7 @@
 │   ├── app.js              结果页交互、朗读、拨号、Canvas 分享卡、历史
 │   ├── schema/rules.schema.json   规则库 schema（A 提供，B 按此写内容）
 │   ├── tools/build-data.mjs       内容校验 + 构建工具
+│   ├── tools/build-dist.mjs       打包 dist/ 用于 Qoder Sites 上线
 │   └── tests/regression.mjs       28 条边界回归用例（A 维护）
 ├── part-b/                 【B · 产品与内容】
 │   ├── rules.json          100 条规则（六大类，含区块链资金盘/虚拟币特色类），每条配大白话 explain
