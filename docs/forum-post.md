@@ -8,7 +8,7 @@
 
 ## 作品链接与账号
 
-- 公网链接（Qoder Sites）：https://yiyanshipian-urkyid6kv7p.qoder.zone （已设为公开，评委点开即用）
+- 公网链接（Qoder Sites）：https://yiyanshipian-kqnwk5p977n.qoder.zone （已公开，含 I02 小数误报修复版规则，评委点开即用）
 - Qoder 账号：<发布时填写本队使用的 Qoder 账号>
 
 ## 为什么是我们做
